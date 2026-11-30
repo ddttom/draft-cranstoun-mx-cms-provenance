@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An MX Profile of the Content Provenance Specification for Content Management Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mozilla+Headline:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --page-bg: #ffffff;
+      --ink: #2c2c2c;
+      --muted: #666666;
+      --rule: #e6e6e6;
+      --accent: #4b79aa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--ink);
+      font-family: "Mozilla Headline", sans-serif;
+      line-height: 1.42;
+    }
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 48px 36px 64px;
+    }
+    .page-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 74ch) minmax(240px, 300px);
+      gap: 56px;
+      align-items: start;
+    }
+    .doc {
+      min-width: 0;
+      font-size: 16px;
+    }
+    .doc-header {
+      margin-bottom: 1.8rem;
+    }
+    .doc-meta {
+      margin: 0 0 1.9rem;
+      font-size: 0.92rem;
+      font-family: "Mozilla Headline", sans-serif;
+    }
+    .doc-meta-row {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 12px;
+    }
+    .doc-meta-row + .doc-meta-row {
+      margin-top: 0.18rem;
+    }
+    .doc-meta dt,
+    .doc-meta dd {
+      margin: 0;
+    }
+    .doc-meta dt {
+      text-align: right;
+      color: var(--muted);
+    }
+    h1, h2, h3, h4 {
+      margin: 0 0 0.75rem;
+      line-height: 1.3;
+      color: var(--ink);
+      font-weight: 700;
+      font-family: "Mozilla Headline", sans-serif;
+    }
+    .doc-title {
+      font-size: 1.15rem;
+      margin-bottom: 0.3rem;
+    }
+    .doc-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    h2 {
+      margin-top: 1.7rem;
+      font-size: 1rem;
+    }
+    h3 {
+      margin-top: 1.35rem;
+      font-size: 1rem;
+    }
+    h4 {
+      margin-top: 1.1rem;
+      font-size: 1rem;
+    }
+    p, ul, address {
+      margin: 0 0 1em;
+      font-size: 1rem;
+    }
+    ul {
+      padding-left: 1.25rem;
+    }
+    li + li {
+      margin-top: 0.25em;
+    }
+    .toc-panel {
+      position: sticky;
+      top: 32px;
+      font-size: 0.92rem;
+    }
+    .toc-title {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      font-family: "Mozilla Headline", sans-serif;
+    }
+    .toc-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-family: "Mozilla Headline", sans-serif;
+    }
+    .toc-item {
+      margin: 0;
+      padding: 0;
+    }
+    .toc-item + .toc-item {
+      margin-top: 0.35rem;
+    }
+    .toc-level-2 {
+      padding-left: 1rem;
+    }
+    .toc-level-3 {
+      padding-left: 2rem;
+    }
+    .toc-level-4 {
+      padding-left: 3rem;
+    }
+    .stamp {
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    section:first-of-type h2 {
+      margin-top: 0;
+    }
+    .boilerplate {
+      margin-bottom: 1.8rem;
+    }
+    address {
+      font-style: normal;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .abstract,
+    .middle,
+    .back {
+      margin-top: 1.35rem;
+    }
+    .ref-list {
+      margin: 0 0 1.2rem;
+    }
+    .ref-entry {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+    .ref-entry + .ref-entry {
+      margin-top: 0.75rem;
+    }
+    .ref-label {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ref-text {
+      min-width: 0;
+    }
+    .author-address + .author-address {
+      margin-top: 1rem;
+    }
+    @media (max-width: 700px) {
+      main {
+        padding: 28px 16px 40px;
+      }
+      .page-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .toc-panel {
+        position: static;
+        order: -1;
+      }
+      .doc-meta-row {
+        grid-template-columns: 108px minmax(0, 1fr);
+      }
+      .doc-meta dt {
+        text-align: left;
+      }
+      .ref-entry {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="page-layout">
+      <article class="doc">
+        <header class="doc-header">
+  <dl class="doc-meta">
+    <div class="doc-meta-row"><dt>Stream Draft:</dt><dd>draft-cranstoun-mx-cms-provenance</dd></div>
+    <div class="doc-meta-row"><dt>Published:</dt><dd>2026-11-28</dd></div>
+    <div class="doc-meta-row"><dt>Author:</dt><dd>T. Cranstoun</dd></div>
+    <div class="doc-meta-row"><dt>Organization:</dt><dd>CogNovaMX</dd></div>
+  </dl>
+  <h1 class="doc-title">An MX Profile of the Content Provenance Specification for Content Management Systems</h1>
+  <p class="doc-subtitle">MX CMS Provenance Profile</p>
+</header>
+        <section class="boilerplate">
+  <h2>Status of This Memo</h2>
+  <p>This page is a rendered build of the current The Gathering draft source. Final publication status and normative effect are determined by The Gathering process.</p>
+  <h2>Copyright Notice</h2>
+  <p>Copyright (c) 2026 The Gathering and the persons identified as the document authors. All rights reserved.</p>
+  <p>This rendered output is subject to The Gathering legal and policy terms in effect on the date of publication: <a href="https://gathering.foundation/privacy-and-policies" target="_blank" rel="noreferrer">https://gathering.foundation/privacy-and-policies</a></p>
+</section>
+        <section class="abstract">
+<h2>Abstract</h2>
+<p>This document defines a profile of the Content Provenance Specification (CPS) for content management systems. A page published under this profile carries the CPS Provenance Record unchanged, a fixed set of MX metadata names in its HTML head, and a Markdown alternate whose front matter points back to the Record. The profile adds no member to the Record. It fixes the names, values and order of the head metadata so that a reader that does not process JSON-LD can find the Record, the Document URL and the Document's dates, and so that two independent implementations emit the same bytes for the same facts.</p>
+</section>
+<section class="middle">
+<h2 id="1-introduction">1. Introduction</h2>
+<p>The Content Provenance Specification {{CPS-0.4}} defines a signed JSON-LD Provenance Record for each published page, a canonical text hash over the page, fact-level addressing and a well-known audit endpoint. CPS is the authority for how a content management system records, signs, addresses and lists the provenance of what it publishes.</p>
+<p>Many readers of a published page do not process JSON-LD. A crawler, a link preview, a search indexer or a language model reading the head of a page looks for named metadata elements. MX {{MX-CORE}} names a small set of such elements for the canonical location of a document, its summary, the specification it conforms to, its training-data policy and its dates.</p>
+<p>Two independent implementations emit the elements this profile defines: the TYPO3 demonstration site for CPS {{TYPO3-DEMO}} and the Intent CMS. This document records the shape both emit, so that a third implementation can produce the same output and a reader can rely on it.</p>
+<p>This profile does not define a provenance record, a signature format, a fact model or an audit endpoint. Each of those is defined by CPS, and a conforming implementation follows CPS for them.</p>
+<h2 id="2-conventions-and-definitions">2. Conventions and Definitions</h2>
+<p>The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;, &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;, &quot;RECOMMENDED&quot;, &quot;NOT RECOMMENDED&quot;, &quot;MAY&quot;, and &quot;OPTIONAL&quot; in this document are to be interpreted as described in BCP 14 {{RFC2119}} {{RFC8174}} when, and only when, they appear in all capitals, as shown here.</p>
+<p>The following terms are used:</p>
+<p>Document: : A page published by a content management system, served as HTML {{HTML}}.</p>
+<p>Document URL: : The absolute URL at which the Document is served, and the URL its canonical link names.</p>
+<p>Record: : The CPS Provenance Record for the Document, as defined by {{CPS-0.4}}, serialised as JSON-LD {{W3C-JSON-LD11}}.</p>
+<p>Head metadata: : The `meta` elements with a `name` attribute in the `head` element of the Document.</p>
+<p>Markdown alternate: : A Markdown rendering of the Document's content, linked from the Document with a `link` element whose `rel` is `alternate` and whose `type` is `text/markdown`.</p>
+<p>Publisher: : The software that composes and serves the Document.</p>
+<h2 id="3-the-record-record">3. The Record {#record}</h2>
+<p>A Publisher conforming to this profile MUST include the Record in the Document as the content of a `script` element whose `type` is `application/ld+json`.</p>
+<p>The Record MUST conform to {{CPS-0.4}}. This profile adds no member to the Record and changes none. A Publisher MUST NOT add a member to the Record to carry a value this profile defines.</p>
+<p>The Record MAY be unsigned. A Publisher that signs the Record MUST follow {{CPS-0.4}} for the signature, and the signature MUST NOT change any value from which this profile's head metadata is derived.</p>
+<h2 id="4-head-metadata-head-metadata">4. Head Metadata {#head-metadata}</h2>
+<h3 id="41-names-and-values-names">4.1. Names and Values {#names}</h3>
+<p>A Publisher conforming to this profile MUST emit the following head metadata, each as a `meta` element with the given `name` and the given value in its `content` attribute:</p>
+<p>`mx:canonicalUri`: : REQUIRED. The Document URL.</p>
+<p>`mx:summary`: : RECOMMENDED. A one-sentence summary of the Document. Where the Document carries a `meta` element named `description`, the value SHOULD equal that element's value.</p>
+<p>`mx:conformsTo`: : REQUIRED. The URL of the version of the Content Provenance Specification the Record follows. For a Record that follows {{CPS-0.4}}, the value is `<a href="https://github.com/dkd-dobberkau/content-provenance-spec/blob/draft-0.4/specification.md`." target="_blank" rel="noreferrer">https://github.com/dkd-dobberkau/content-provenance-spec/blob/draft-0.4/specification.md`.</a></p>
+<p>`mx:trainingDataPolicy`: : OPTIONAL. A statement, in natural language, of the terms on which the Document may be used to train a machine learning model.</p>
+<p>`mx:created`: : REQUIRED. The calendar date, in the form `YYYY-MM-DD` {{RFC3339}}, of the Record's `datePublished`.</p>
+<p>`mx:modified`: : REQUIRED. The calendar date, in the form `YYYY-MM-DD` {{RFC3339}}, of the Record's `dateModified`, or of its `lastSubstantiveRevision` where the Record has no `dateModified`.</p>
+<p>A Publisher MUST NOT emit any of these names more than once in a Document.</p>
+<h3 id="42-derivation-derivation">4.2. Derivation {#derivation}</h3>
+<p>The values of `mx:created` and `mx:modified` MUST be derived from the Record, so that the head metadata and the Record cannot disagree. A Publisher MUST NOT set either value from a source other than the Record.</p>
+<p>The value of `mx:canonicalUri` MUST equal the Document URL that the Record's signature covers, when the Record is signed.</p>
+<h3 id="43-order">4.3. Order</h3>
+<p>A Publisher SHOULD emit the head metadata in the order in which the names are listed in {{names}}. A Publisher that emits a `meta` element named `author` SHOULD emit it immediately before `mx:canonicalUri`.</p>
+<p>Order carries no meaning for a reader. A fixed order lets two Publishers emit identical bytes for identical facts, which lets a test compare their output directly.</p>
+<h2 id="5-the-markdown-alternate-markdown-alternate">5. The Markdown Alternate {#markdown-alternate}</h2>
+<p>A Publisher SHOULD provide a Markdown alternate for each Document.</p>
+<p>A Markdown alternate that begins with YAML front matter MAY carry a top-level `cps` mapping with the following members:</p>
+<p>`record`: : The value of the Record's `@id`.</p>
+<p>`signedDocument`: : The Document URL.</p>
+<p>`contentHash`: : The value of the Record's `contentHash`.</p>
+<p>The mapping MAY also carry:</p>
+<p>`conformance`: : The value of the Record's `cpsConformance`.</p>
+<p>`key`: : The URL of the public key that verifies the Record's signature, as {{CPS-0.4}} lists it at its audit endpoint.</p>
+<p>When the `cps` mapping is present, each member MUST equal the corresponding value of the Record, and the Markdown alternate MUST NOT be treated as a replacement for the Record. A reader that needs to verify provenance MUST verify the Record served with the Document, as {{CPS-0.4}} defines.</p>
+<h2 id="6-stable-names-shared-with-cps-stable-names">6. Stable Names Shared With CPS {#stable-names}</h2>
+<p>{{CPS-0.4}} adopts or refers to the following MX names. An implementation of this profile MUST NOT rename them:</p>
+<p>`maintainedDate`: : The date on which the content was last confirmed accurate. CPS adopts this name for the same meaning. It is distinct from `lastSubstantiveRevision`, which records the last substantive edit.</p>
+<p>`provenanceOrigin`: : The MX counterpart of the CPS `generator` member. It records the balance of human and machine work in producing the content, not the software that produced it.</p>
+<p>`mxCompliance`: : The MX conformance claim. CPS names its own conformance member differently so that the two claims are not confused.</p>
+<h2 id="7-conformance">7. Conformance</h2>
+<p>A Publisher conforms to this profile when every Document it publishes meets the requirements of {{record}} and {{head-metadata}}. {{markdown-alternate}} applies to a Publisher that provides a Markdown alternate. {{stable-names}} applies to any specification or implementation that builds on this profile.</p>
+<p>A conformance test for {{head-metadata}} can read the head metadata of a Document, parse the Record, and compare each value with the value derived from the Record.</p>
+<h2 id="8-implementation-status">8. Implementation Status</h2>
+<p>This section is informative.</p>
+<p>The TYPO3 demonstration site for CPS {{TYPO3-DEMO}} emits a signed Record, the head metadata in the names and order defined in {{head-metadata}}, and a Markdown alternate with a `cps` mapping.</p>
+<p>The Intent CMS, a content management system by CogNovaMX, emits an unsigned Record with its `contentHash` computed from the canonical text of the Document as served, the head metadata in the names and order defined in {{head-metadata}}, and a Markdown alternate with a `cps` mapping. Signing of the Record with a site key is not yet implemented.</p>
+<h2 id="9-security-considerations">9. Security Considerations</h2>
+<p>Head metadata is not covered by the Record's signature. A reader MUST NOT treat a value of head metadata as verified provenance. Where a value of head metadata and the Record disagree, the Record governs.</p>
+<p>A Publisher that derives `mx:created` and `mx:modified` from the Record, as {{derivation}} requires, cannot emit dates that contradict the Record. A reader that finds such a contradiction SHOULD treat the Document as altered after publication.</p>
+<p>The `cps` mapping in a Markdown alternate is a pointer, not evidence. An attacker able to alter the Markdown alternate can alter the mapping. A reader verifies provenance against the Record and its signature, as {{CPS-0.4}} defines.</p>
+<p>`mx:trainingDataPolicy` is a declaration by the Publisher. It does not enforce the terms it states, and a reader that honours it relies on the Publisher's good faith.</p>
+<h2 id="10-iana-considerations">10. IANA Considerations</h2>
+<p>This document has no IANA actions.</p>
+</section>
+<section class="back">
+<h2 id="acknowledgments">Acknowledgments</h2>
+<p>{:numbered=&quot;false&quot;}</p>
+<p>The names and order in this profile are those the TYPO3 reference implementation of the Content Provenance Specification already emits. The author thanks Olivier Dobberkau and the maintainers of that implementation, with whom the shape of the head metadata was agreed.</p>
+</section>
+<section class="generated-references">
+  <h2 id="11-references">11. References</h2>
+  <h3 id="111-normative-references">11.1. Normative References</h3>
+  <div class="ref-list">
+  <div class="ref-entry"><div class="ref-label">[CPS-0.4]</div><div class="ref-text">Content Provenance Specification, Draft 0.4, 2026-11-13, <a href="https://github.com/dkd-dobberkau/content-provenance-spec/blob/draft-0.4/specification.md" target="_blank" rel="noreferrer">https://github.com/dkd-dobberkau/content-provenance-spec/blob/draft-0.4/specification.md</a></div></div>
+  <div class="ref-entry"><div class="ref-label">[HTML]</div><div class="ref-text">WHATWG, HTML Living Standard, <a href="https://html.spec.whatwg.org/" target="_blank" rel="noreferrer">https://html.spec.whatwg.org/</a></div></div>
+</div>
+  <h3 id="112-informative-references">11.2. Informative References</h3>
+  <div class="ref-list">
+  <div class="ref-entry"><div class="ref-label">[W3C-JSON-LD11]</div><div class="ref-text">W3C, JSON-LD 1.1, 2020-07-16, <a href="https://www.w3.org/TR/json-ld11/" target="_blank" rel="noreferrer">https://www.w3.org/TR/json-ld11/</a></div></div>
+  <div class="ref-entry"><div class="ref-label">[TYPO3-DEMO]</div><div class="ref-text">dkd Internet Service GmbH, Content Provenance Specification demonstration site (TYPO3), <a href="https://demo.cms-provenance.org/" target="_blank" rel="noreferrer">https://demo.cms-provenance.org/</a></div></div>
+  <div class="ref-entry"><div class="ref-label">[MX-CORE]</div><div class="ref-text">CogNovaMX, MX Core Metadata, <a href="https://mx.allabout.network/specs/core-metadata.html" target="_blank" rel="noreferrer">https://mx.allabout.network/specs/core-metadata.html</a></div></div>
+</div>
+</section>
+<section class="generated-authors">
+  <h2 id="authors-address">Author&apos;s Address</h2>
+  <address class="author-address">Tom Cranstoun<br>CogNovaMX<br>Email: info@cognovamx.com</address>
+</section>
+        <p class="stamp">Rendered from draft-cranstoun-mx-cms-provenance.md at 2026-11-30T11:33:23.472Z</p>
+      </article>
+      <aside class="toc-panel">
+  <h2 class="toc-title">Table of Contents</h2>
+  <ol class="toc-list">
+    <li class="toc-item toc-level-1"><a href="#1-introduction">1. Introduction</a></li>
+    <li class="toc-item toc-level-1"><a href="#2-conventions-and-definitions">2. Conventions and Definitions</a></li>
+    <li class="toc-item toc-level-1"><a href="#3-the-record-record">3. The Record {#record}</a></li>
+    <li class="toc-item toc-level-1"><a href="#4-head-metadata-head-metadata">4. Head Metadata {#head-metadata}</a></li>
+    <li class="toc-item toc-level-2"><a href="#41-names-and-values-names">4.1. Names and Values {#names}</a></li>
+    <li class="toc-item toc-level-2"><a href="#42-derivation-derivation">4.2. Derivation {#derivation}</a></li>
+    <li class="toc-item toc-level-2"><a href="#43-order">4.3. Order</a></li>
+    <li class="toc-item toc-level-1"><a href="#5-the-markdown-alternate-markdown-alternate">5. The Markdown Alternate {#markdown-alternate}</a></li>
+    <li class="toc-item toc-level-1"><a href="#6-stable-names-shared-with-cps-stable-names">6. Stable Names Shared With CPS {#stable-names}</a></li>
+    <li class="toc-item toc-level-1"><a href="#7-conformance">7. Conformance</a></li>
+    <li class="toc-item toc-level-1"><a href="#8-implementation-status">8. Implementation Status</a></li>
+    <li class="toc-item toc-level-1"><a href="#9-security-considerations">9. Security Considerations</a></li>
+    <li class="toc-item toc-level-1"><a href="#10-iana-considerations">10. IANA Considerations</a></li>
+    <li class="toc-item toc-level-1"><a href="#11-references">11. References</a></li>
+    <li class="toc-item toc-level-2"><a href="#111-normative-references">11.1. Normative References</a></li>
+    <li class="toc-item toc-level-2"><a href="#112-informative-references">11.2. Informative References</a></li>
+    <li class="toc-item toc-level-1"><a href="#authors-address">Author's Address</a></li>
+    <li class="toc-item toc-level-1"><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</aside>
+    </div>
+  </main>
+</body>
+</html>
